@@ -1,0 +1,289 @@
+
+
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MuYun SELECT｜沐芸質感選品</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#fffaf8;color:#554c4b;font-family:Arial,"Noto Sans TC",sans-serif}
+
+header{background:#f3e5e5;text-align:center;padding:25px 15px}
+
+.logo{font-family:Georgia,serif;font-size:38px;color:#987778;letter-spacing:3px}
+
+.sub{font-size:11px;letter-spacing:4px;color:#987778}
+
+nav{display:flex;justify-content:center;gap:20px;padding:15px;flex-wrap:wrap;background:white;position:sticky;top:0}
+
+button{cursor:pointer;border:0;border-radius:20px;padding:10px 17px;background:#ad898a;color:white}
+
+nav button{background:transparent;color:#765e5e}
+
+.hero{text-align:center;padding:48px 15px;background:#f8efed}
+
+.hero h1{font-family:Georgia,serif;font-size:29px;color:#987778}
+
+.hero p{font-size:14px;line-height:1.8}
+
+section{padding:25px 16px;max-width:950px;margin:auto}
+
+h2{text-align:center;color:#987778;font-family:Georgia,serif;font-weight:normal}
+
+.categories{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+
+.categories button{background:#eee2df;color:#765e5e}
+
+.categories button.active{background:#a98587;color:white}
+
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+
+.product{background:white;padding:10px;border-radius:12px}
+
+.photo{height:190px;background:linear-gradient(135deg,#f5e9e6,#e8d9d4);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#a88b88;font-family:Georgia,serif;font-size:23px}
+
+.product h3{font-size:14px}
+
+.price{color:#a17c7e;font-weight:bold}
+
+.product button{width:100%;margin-top:8px}
+
+#cart{background:#f6ece9;border-radius:12px;padding:18px}
+
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+
+.cartline button{padding:5px 10px}
+
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddceca;border-radius:8px;margin:6px 0 14px;background:white;font-size:15px}
+
+label{font-size:13px}
+
+.total{font-size:20px;color:#987778;text-align:right;font-weight:bold}
+
+footer{text-align:center;background:#f3e5e5;padding:25px;color:#806d6b;font-size:12px;line-height:2}
+
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">MuYun</div>
+
+<div class="sub">SELECT · YOUR DAILY BEAUTY</div>
+
+</header>
+
+<nav>
+
+<button onclick="show('home')">首頁</button>
+
+<button onclick="show('shop')">全部商品</button>
+
+<button onclick="show('cart')">購物車 (<span id="count">0</span>)</button>
+
+</nav>
+
+<div id="home">
+
+<div class="hero">
+
+<div class="sub">WELCOME TO MUYUN SELECT</div>
+
+<h1>讓日常，多一點美好。</h1>
+
+<p>為妳挑選舒適、實用又有質感的生活好物。<br>把舒適穿成妳的精緻日常。</p>
+
+<button onclick="show('shop')">探索精選商品</button>
+
+</div>
+
+</div>
+
+<section id="shop">
+
+<h2>OUR COLLECTION</h2>
+
+<div class="categories">
+
+<button class="active" onclick="filter('全部商品',this)">全部商品</button>
+
+<button onclick="filter('內褲系列',this)">內褲</button>
+
+<button onclick="filter('睡衣系列',this)">睡衣</button>
+
+<button onclick="filter('質感選品',this)">質感選品</button>
+
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section id="cart">
+
+<h2>SHOPPING BAG</h2>
+
+<div id="items">購物車目前是空的</div>
+
+<div class="total" id="total"></div>
+
+<h2>訂購資料</h2>
+
+<label>收件人姓名</label>
+
+<input id="customer" placeholder="請輸入姓名">
+
+<label>聯絡電話</label>
+
+<input id="phone" placeholder="請輸入手機號碼">
+
+<label>收件地址</label>
+
+<textarea id="address" placeholder="請輸入完整收件地址"></textarea>
+
+<label>付款方式</label>
+
+<select id="payment">
+
+<option>銀行轉帳（待提供帳戶）</option>
+
+<option>貨到付款（待開通）</option>
+
+<option>信用卡（待開通）</option>
+
+<option>LINE Pay（待開通）</option>
+
+</select>
+
+<button style="width:100%" onclick="checkout()">確認訂單資料</button>
+
+<p id="notice" style="font-size:12px;color:#987778"></p>
+
+</section>
+
+<footer>
+
+<strong style="font-family:Georgia;font-size:23px">MuYun SELECT</strong><br>
+
+把舒適穿成妳的精緻日常<br>
+
+IG：muyun.select<br>
+
+LINE：@275pasqc<br>
+
+© MuYun SELECT
+
+</footer>
+
+<script>
+
+const products=[
+
+{id:1,name:"柔感蕾絲日常內褲",category:"內褲系列",price:129},
+
+{id:2,name:"簡約舒適日常內褲",category:"內褲系列",price:99},
+
+{id:3,name:"奶油系質感睡衣",category:"睡衣系列",price:499},
+
+{id:4,name:"柔軟居家睡衣",category:"睡衣系列",price:599},
+
+{id:5,name:"簡約日常小包",category:"質感選品",price:399},
+
+{id:6,name:"質感生活小物",category:"質感選品",price:199}
+
+];
+
+let cart={};
+
+function renderProducts(category="全部商品"){
+
+document.getElementById("products").innerHTML=products.filter(p=>category==="全部商品"||p.category===category).map(p=>`
+
+<div class="product">
+
+<div class="photo">MuYun SELECT</div>
+
+<h3>${p.name}</h3>
+
+<div class="price">NT$ ${p.price}</div>
+
+<button onclick="add(${p.id})">加入購物車</button>
+
+</div>`).join("");
+
+}
+
+function filter(c,b){
+
+document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+
+b.classList.add("active");renderProducts(c);
+
+}
+
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();}
+
+function change(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];renderCart();}
+
+function renderCart(){
+
+let count=Object.values(cart).reduce((a,b)=>a+b,0);
+
+let total=0;
+
+document.getElementById("count").textContent=count;
+
+let html=Object.keys(cart).map(id=>{
+
+let p=products.find(x=>x.id==id),q=cart[id];total+=p.price*q;
+
+return `<div class="cartline"><span>${p.name}<br>NT$ ${p.price}</span><span><button onclick="change(${id},-1)">－</button> ${q} <button onclick="change(${id},1)">＋</button></span></div>`;
+
+}).join("");
+
+document.getElementById("items").innerHTML=html||"購物車目前是空的";
+
+document.getElementById("total").textContent=count?"商品合計：NT$ "+total:"";
+
+}
+
+function show(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+function checkout(){
+
+if(!Object.keys(cart).length){alert("請先選購商品");return;}
+
+let n=document.getElementById("customer").value.trim();
+
+let p=document.getElementById("phone").value.trim();
+
+let a=document.getElementById("address").value.trim();
+
+if(!n||!p||!a){alert("請填寫完整收件資料");return;}
+
+document.getElementById("notice").textContent="資料填寫完成！目前為測試展示版，尚未真正送出訂單或收款，請勿當作正式訂單。請透過 LINE @275pasqc 聯絡店家。";
+
+}
+
+renderProducts();renderCart();
+
+</script>
+
+</body>
+
+</html>
